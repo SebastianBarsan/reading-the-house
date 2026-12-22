@@ -29,8 +29,16 @@ synced folder such as OneDrive.
 ```bash
 cp .env.example .env          # edit DATA_DIR if needed
 uv sync --extra dev           # or: pip install -e ".[dev]"
-docker compose up -d          # Postgres with data stored under DATA_DIR
 ```
+
+PostgreSQL 17 runs locally as a Windows service, with its data directory under
+`DATA_DIR/pgdata`. Install it with:
+
+```powershell
+winget install --id PostgreSQL.PostgreSQL.17 --override "--mode unattended --superpassword <password> --datadir C:\data\reading-the-house\pgdata --disable-components stackbuilder"
+```
+
+Put the same password in `.env` as `PGPASSWORD`.
 
 Restoring the dump and building `speeches.parquet` is covered in the pipeline scripts
 under `src/` (coming soon).
