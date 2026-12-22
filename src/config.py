@@ -19,7 +19,7 @@ FIGURES_DIR = REPO_DIR / "reports" / "figures"
 
 def db_url() -> str:
     return (
-        f"postgresql+psycopg://{os.getenv('PGUSER', 'postgres')}:"
-        f"{os.getenv('PGPASSWORD', 'postgres')}@{os.getenv('PGHOST', 'localhost')}:"
+        f"postgresql+psycopg://{os.getenv('PGUSER', 'rth')}:"
+        f"{os.getenv('PGPASSWORD', '')}@{os.getenv('PGHOST', 'localhost')}:"
         f"{os.getenv('PGPORT', '5432')}/{os.getenv('PGDATABASE', 'openparliament')}"
     )
