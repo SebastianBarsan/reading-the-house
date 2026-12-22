@@ -1,0 +1,25 @@
+"""Paths and settings shared by every script. Data lives outside the repo."""
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATA_DIR = Path(os.getenv("DATA_DIR", "C:/data/reading-the-house"))
+RAW_DIR = DATA_DIR / "raw"
+INTERIM_DIR = DATA_DIR / "interim"
+PROCESSED_DIR = DATA_DIR / "processed"
+MODELS_DIR = Path(os.getenv("MODELS_DIR", DATA_DIR / "models"))
+
+REPO_DIR = Path(__file__).resolve().parents[1]
+FIGURES_DIR = REPO_DIR / "reports" / "figures"
+
+
+def db_url() -> str:
+    return (
+        f"postgresql+psycopg://{os.getenv('PGUSER', 'postgres')}:"
+        f"{os.getenv('PGPASSWORD', 'postgres')}@{os.getenv('PGHOST', 'localhost')}:"
+        f"{os.getenv('PGPORT', '5432')}/{os.getenv('PGDATABASE', 'openparliament')}"
+    )

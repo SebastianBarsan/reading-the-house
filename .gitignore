@@ -1,0 +1,28 @@
+# Data and models live outside the repo (see README), but ignore them here too
+data/
+models/
+*.sql
+*.sql.bz2
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# Environment and local settings
+.env
+.vscode/
+.idea/
+
+# Experiment tracking
+wandb/
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

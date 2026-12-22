@@ -1,0 +1,37 @@
+[project]
+name = "reading-the-house"
+version = "0.1.0"
+description = "Predicting party from Canadian House of Commons speeches, and measuring polarization since 1994."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "python-dotenv>=1.0",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.3",
+    "transformers>=4.44",
+    "datasets>=2.20",
+    "evaluate>=0.4",
+    "accelerate>=0.33",
+]
+app = [
+    "streamlit>=1.38",
+    "plotly>=5.23",
+]
+dev = [
+    "jupyter>=1.0",
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 100

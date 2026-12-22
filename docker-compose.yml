@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: openparliament
+    ports:
+      - "5432:5432"
+    volumes:
+      # Database files live outside the repo and outside OneDrive
+      - ${DATA_DIR:-C:/data/reading-the-house}/pgdata:/var/lib/postgresql/data
+      - ${DATA_DIR:-C:/data/reading-the-house}/raw:/raw:ro
