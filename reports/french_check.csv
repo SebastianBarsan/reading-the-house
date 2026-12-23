@@ -1,0 +1,11 @@
+model,part,language,speeches,others_called_bloc,bloc_found,bloc_f1,other_parties_f1
+speaker_masked,test,English,35854,0.013,,,0.631
+speaker_masked_balanced,test,English,35854,0.014,,,0.624
+speaker_masked,test,French,11237,0.192,0.777,0.727,0.581
+speaker_masked_balanced,test,French,11237,0.135,0.717,0.727,0.603
+speaker_masked_french,test,French,11237,0.116,0.73,0.749,0.631
+speaker_masked,val,English,37024,0.011,,,0.652
+speaker_masked_balanced,val,English,37024,0.011,,,0.636
+speaker_masked,val,French,10665,0.186,0.829,0.753,0.61
+speaker_masked_balanced,val,French,10665,0.13,0.774,0.76,0.624
+speaker_masked_french,val,French,10665,0.098,0.752,0.772,0.628

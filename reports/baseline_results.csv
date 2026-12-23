@@ -1,0 +1,13 @@
+model,split,text,french_only,language_balanced,n_train,n_test,alpha,val_macro_f1,accuracy,macro_f1,macro_f1_low,macro_f1_high,f1_Bloc,f1_Conservative lineage,f1_Liberal,f1_NDP
+majority,speaker,masked,False,False,597857,71512,,,0.3281,0.1235,0.0956,0.1521,0.0,0.0,0.4941,0.0
+tfidf_logreg,speaker,masked,False,False,597857,71512,1.0,0.6907,0.6478,0.6589,0.6009,0.6919,0.7553,0.6389,0.6578,0.5835
+majority,speaker,original,False,False,597857,71512,,,0.3281,0.1235,0.0956,0.1521,0.0,0.0,0.4941,0.0
+tfidf_logreg,speaker,original,False,False,597857,71512,1.0,0.711,0.6651,0.6733,0.6185,0.7049,0.7598,0.6651,0.673,0.5952
+majority,speaker,masked,True,False,112428,11237,,,0.3463,0.1286,0.0517,0.1879,0.5144,0.0,0.0,0.0
+tfidf_logreg,speaker,masked,True,False,112428,11237,1.0,0.6636,0.6789,0.6606,0.5301,0.705,0.749,0.6509,0.6863,0.5562
+majority,speaker,masked,False,True,597857,71512,,,0.3281,0.1235,0.0956,0.1521,0.0,0.0,0.4941,0.0
+tfidf_logreg,speaker,masked,False,True,597857,71512,1.0,0.687,0.6473,0.658,0.6069,0.6864,0.7487,0.638,0.6615,0.5836
+majority,time,masked,False,False,665015,44886,,,0.4342,0.1514,0.1281,0.171,0.0,0.0,0.6055,0.0
+tfidf_logreg,time,masked,False,False,665015,44886,1.0,0.7068,0.6545,0.5871,0.5437,0.6213,0.7206,0.6672,0.7436,0.2171
+majority,time,original,False,False,665015,44886,,,0.4342,0.1514,0.1281,0.171,0.0,0.0,0.6055,0.0
+tfidf_logreg,time,original,False,False,665015,44886,1.0,0.7423,0.7029,0.6213,0.5728,0.6579,0.7292,0.7314,0.7746,0.2498
