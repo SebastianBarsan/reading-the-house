@@ -1,0 +1,9 @@
+party_label,government,speeches,mps,accuracy,called_Bloc,called_Conservative lineage,called_Liberal,called_NDP
+Bloc,Conservative lineage,1028,3,0.714,0.714,0.071,0.0807,0.1342
+Bloc,Liberal,6500,13,0.7992,0.7992,0.0514,0.0618,0.0875
+Conservative lineage,Conservative lineage,8232,20,0.4944,0.0162,0.4944,0.4153,0.0741
+Conservative lineage,Liberal,18532,36,0.6532,0.0534,0.6532,0.148,0.1453
+Liberal,Conservative lineage,4252,13,0.3149,0.0426,0.2984,0.3149,0.3441
+Liberal,Liberal,19213,57,0.7548,0.0289,0.1632,0.7548,0.053
+NDP,Conservative lineage,8238,12,0.6335,0.0395,0.1942,0.1328,0.6335
+NDP,Liberal,5517,8,0.5661,0.0355,0.2454,0.153,0.5661

@@ -1,0 +1,51 @@
+statement_id,date,true,predicted,role,confidence,section,cause
+4038673,2013-11-08,NDP,Conservative lineage,opposition,0.73,Statements by Members,nothing partisan in it
+738978,2011-02-09,Conservative lineage,Liberal,government,0.83,Oral Questions,"speaks for the government, wrong governing party"
+220185,2001-02-06,Liberal,Conservative lineage,government,0.58,Statements by Members,nothing partisan in it
+697278,2009-11-04,Conservative lineage,Liberal,government,0.72,Government Orders,"speaks for the government, wrong governing party"
+4828797,2024-10-01,Conservative lineage,Bloc,opposition,0.54,Government Orders,topic the model ties to another party
+364197,2005-10-25,NDP,Conservative lineage,opposition,0.51,Oral Questions,criticism any opposition party could make
+674287,2009-03-12,Conservative lineage,Liberal,government,0.47,Routine Proceedings,"speaks for the government, wrong governing party"
+4606820,2022-02-08,Conservative lineage,NDP,opposition,0.52,Government Orders,nothing partisan in it
+3916646,2012-03-26,Conservative lineage,Liberal,government,0.91,Oral Questions,"speaks for the government, wrong governing party"
+3997742,2015-01-27,NDP,Conservative lineage,opposition,0.5,Oral Questions,criticism any opposition party could make
+252185,2002-01-29,NDP,Bloc,opposition,0.51,Government Orders,topic the model ties to another party
+590110,2006-06-01,Liberal,Conservative lineage,opposition,0.51,Oral Questions,criticism any opposition party could make
+4601279,2022-03-02,NDP,Conservative lineage,opposition,0.64,Government Orders,nothing partisan in it
+4605188,2022-02-15,Conservative lineage,NDP,opposition,0.44,Government Orders,criticism any opposition party could make
+4209699,2016-05-05,Conservative lineage,NDP,opposition,0.57,Routine Proceedings,has a clue a reader would catch
+353503,2005-05-31,Conservative lineage,NDP,opposition,0.82,Government Orders,has a clue a reader would catch
+3889409,2012-10-23,NDP,Conservative lineage,opposition,0.39,Oral Questions,criticism any opposition party could make
+125042,1998-02-19,Liberal,Conservative lineage,government,0.44,Government Orders,nothing partisan in it
+148549,1998-10-29,Conservative lineage,Liberal,opposition,0.55,Government Orders,nothing partisan in it
+4816471,2024-06-03,Bloc,Conservative lineage,opposition,0.47,Orders of the Day,nothing partisan in it
+108261,1997-09-25,Bloc,Conservative lineage,opposition,0.48,Oral Questions,criticism any opposition party could make
+254626,2002-02-19,Liberal,Bloc,government,0.42,Oral Questions,nothing partisan in it
+94159,1996-12-04,NDP,Liberal,opposition,0.49,Routine Proceedings,nothing partisan in it
+4533137,2023-09-26,Bloc,NDP,opposition,0.83,Government Orders,topic the model ties to another party
+3881905,2012-12-05,NDP,Conservative lineage,opposition,0.6,Oral Questions,criticism any opposition party could make
+4409680,2021-06-01,Bloc,Liberal,opposition,0.44,Government Orders,criticism any opposition party could make
+2157,1994-01-31,Liberal,Conservative lineage,government,0.45,Adjournment Proceedings,"speaks for the government, wrong governing party"
+1701115,2012-06-13,Conservative lineage,Liberal,government,0.89,Adjournment Proceedings,"speaks for the government, wrong governing party"
+4437317,2020-11-16,Liberal,NDP,government,0.42,Government Orders,nothing partisan in it
+105304,1997-04-14,Conservative lineage,Liberal,opposition,0.53,Statements by Members,has a clue a reader would catch
+756509,2011-10-20,Liberal,Conservative lineage,opposition,0.59,Private Members' Business,topic the model ties to another party
+1517,1994-01-27,Conservative lineage,Liberal,opposition,0.42,Government Orders,has a clue a reader would catch
+3893264,2012-09-27,Conservative lineage,Liberal,government,0.73,Oral Questions,"speaks for the government, wrong governing party"
+4424023,2021-03-09,Liberal,Conservative lineage,government,0.81,Government Orders,"speaks for the government, wrong governing party"
+18810,1994-06-20,Liberal,Conservative lineage,government,0.6,Government Orders,topic the model ties to another party
+4863632,2025-10-09,Conservative lineage,NDP,opposition,0.41,Government Orders,has a clue a reader would catch
+715448,2010-05-12,Bloc,NDP,opposition,0.47,Oral Questions,has a clue a reader would catch
+102165,1997-03-12,Liberal,Conservative lineage,government,0.42,Routine Proceedings,nothing partisan in it
+3891443,2012-10-05,NDP,Bloc,opposition,0.78,Oral Questions,topic the model ties to another party
+306080,2003-09-30,NDP,Conservative lineage,opposition,0.5,Government Orders,has a clue a reader would catch
+3896757,2012-06-19,Conservative lineage,NDP,government,0.48,Government Orders,has a clue a reader would catch
+3863653,2013-05-23,Conservative lineage,Liberal,government,0.69,Government Orders,"speaks for the government, wrong governing party"
+4902173,2023-02-16,Conservative lineage,NDP,opposition,0.52,Government Orders,criticism any opposition party could make
+354490,2005-06-06,Conservative lineage,NDP,opposition,0.7,Government Orders,criticism any opposition party could make
+3889318,2012-10-23,NDP,Conservative lineage,opposition,0.44,Government Orders,topic the model ties to another party
+364245,2005-10-25,Liberal,NDP,government,0.27,Government Orders,nothing partisan in it
+115680,1997-11-18,Conservative lineage,Bloc,opposition,0.43,Government Orders,criticism any opposition party could make
+732243,2010-11-26,Bloc,NDP,opposition,0.45,Oral Questions,topic the model ties to another party
+4752508,2024-10-22,Conservative lineage,NDP,opposition,0.43,Orders of the Day,has a clue a reader would catch
+150094,1998-11-06,Liberal,Conservative lineage,government,0.75,Oral Questions,"speaks for the government, wrong governing party"
