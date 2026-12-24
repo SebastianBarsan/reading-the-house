@@ -1,0 +1,13 @@
+years_apart,comparison,pairs,accuracy,low,high
+0-5,same roles,66,0.75,0.7425,0.7571
+0-5,swapped roles,16,0.3488,0.3376,0.3602
+5-10,same roles,38,0.7461,0.7388,0.7534
+5-10,swapped roles,56,0.3142,0.3058,0.3225
+10-15,same roles,10,0.7492,0.7373,0.7601
+10-15,swapped roles,60,0.3211,0.3132,0.3293
+15+,same roles,72,0.7426,0.7339,0.7515
+15+,swapped roles,24,0.3292,0.3206,0.3388
+all,same roles,186,0.7463,0.7385,0.7536
+all,swapped roles,156,0.3227,0.315,0.331
+regression,per year apart,342,-0.0004,-0.0006,-0.0001
+regression,"swapping roles, same distance",342,-0.4239,-0.4363,-0.411
