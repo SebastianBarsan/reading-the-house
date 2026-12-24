@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the House</title>
+<meta name="description" content="Can a model tell a Canadian MP's party from what they say in the House of Commons, once the names are blacked out? A study of 740,092 speeches, 1994 to 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d4a38'/%3E%3Cpath d='M6 9h20M6 23h13' stroke='white' stroke-width='2.5'/%3E%3Crect x='6' y='13' width='20' height='6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/stix-two-text-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to the article</a>
+
+<header class="chamber">
+  <div class="opening">
+    <div class="title">
+      <h1>Reading the House</h1>
+      <p class="question">Can a model tell an MP’s party from what they say in the House of Commons, once the names are <span class="bar">blacked out</span>?</p>
+      <p class="byline">Sebastian Barsan, December 2026</p>
+      <p class="byline"><a href="#abstract">Read the study</a> <a href="#try">Test your own text</a></p>
+    </div>
+    <section class="sheet" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Can you beat the model?</h2>
+      <p class="folio"><span id="quiz-folio">A real speech, names blacked out</span><span id="quiz-score"></span></p>
+      <div class="speech" id="quiz-text" aria-live="polite">Loading a speech…</div>
+      <p class="prompt" id="quiz-prompt">Which party is speaking? Pick one.</p>
+      <div class="choices" id="quiz-choices" role="group" aria-labelledby="quiz-prompt"></div>
+      <div class="verdict" id="quiz-verdict" aria-live="polite" hidden></div>
+    </section>
+  </div>
+</header>
+
+<main>
+<article>
+
+<section id="abstract" class="abstract">
+  <h2>Abstract</h2>
+  <p>This study trains and tests a text classifier on <b data-n="facts#speeches|int">740,092</b> speeches given in the House of Commons between 1994 and 2026, with party names, MPs’ names and ridings masked. The classifier is always tested on MPs it has never seen. From one speech it names the right party out of four <b data-n="combined?speeches=1#accuracy">65%</b> of the time. From three speeches by the same MP it reaches <b data-n="combined?speeches=3#accuracy">79%</b>, and from ten, <b data-n="combined?speeches=10#accuracy">88%</b>. Always guessing the largest party would score <b data-n="combined?speeches=1#biggest_party">37%</b>.</p>
+  <p>Trained separately on each session of Parliament, the same method shows the parties becoming easier to tell apart after 2015. But much of what separates Liberals from Conservatives is which of them is in government. A model trained under one governing party and tested under the other gets the two backwards, scoring <b data-n="control?years_apart=all&comparison=swapped roles#accuracy">32%</b> where chance is 50%.</p>
+</section>
+
+<nav class="contents" aria-label="Sections">
+  <a href="#question">Question</a><a href="#methods">Data and methods</a><a href="#accuracy">Accuracy</a><a href="#polarization">Polarization</a><a href="#government">Government</a><a href="#errors">Errors</a><a href="#try">Try it</a><a href="#limits">Limitations</a><a href="#references">References</a>
+</nav>
+
+<section id="question">
+  <h2><span>1</span>The question</h2>
+  <p>If the parties speak in distinct ways, a model should be able to tell them apart from words alone, and the better it does, the more distinct they are. Peterson and Spirling (2018) used this idea to measure polarization in the British House of Commons across 78 years of speeches. In the United States, Gentzkow, Shapiro and Taddy (2019) found that party had become much easier to guess from congressional speech since the early 1990s.</p>
+  <p>Westminster systems carry a complication. Parties differ in what they believe, but also in what they are there to do: one side defends the government and the other attacks it. Hirst et al. (2014) showed that classifiers trained on Canadian debates failed when the parties traded places. This study repeats that test over <b data-n="count:index?variant=main|int">19</b> sessions and asks three things:<span class="note">Hirst and colleagues compared the 36th and 39th Parliaments, also using the Canadian Hansard.</span></p>
+  <ol>
+    <li>How well can party be told from speech when names are removed?</li>
+    <li>Have the parties become easier to tell apart since 1994?</li>
+    <li>How much of the answer is party, and how much is being in government?</li>
+  </ol>
+</section>
+
+<section id="methods">
+  <h2><span>2</span>Data and methods</h2>
+  <p>The speeches come from the public database of openparliament.ca, which republishes the official record, Hansard. Rulings by the Speaker, procedural lines and speeches under 40 words were removed. Reform, the Canadian Alliance and the Progressive Conservatives are counted with today’s Conservatives. The four parties with enough MPs to test on new speakers are included; Greens and independents are not.<span class="note">The record is in English throughout. About 18% of speeches are tagged as given in French, and appear here in translation. The tags begin in 2006.</span></p>
+
+  <h3>Masking</h3>
+  <p>A model that reads “my Liberal colleagues” has nothing left to work out. Every party name, MP’s name and riding was replaced before training:</p>
+  <blockquote class="specimen">
+    <p>Mr. Speaker, the member for <s>Halifax West</s> <span class="bar">riding</span> and her <s>Liberal</s> <span class="bar">party</span> colleagues agreed with <s>Mr. Harper</s> Mr. <span class="bar">mp</span> on this.</p>
+    <footer>An invented sentence, to show what is masked. Words such as “government” and “minister” stay, which matters in section 5.</footer>
+  </blockquote>
+
+  <h3>The model</h3>
+  <p>Each speech becomes a list of weighted counts of 50,000 words and two-word phrases (TF-IDF), and a logistic regression learns how strongly each one points to each party. A phrase had to be used by at least 15 MPs to count, so that no phrase could identify one person. The method is simple by design: every prediction can be traced to the words behind it.<span class="note">Nearly all Bloc speeches are translated from French, so training was reweighted to count French and English equally within the other parties. Among their speeches given in French, this cut those mistaken for the Bloc from 19% to 13%.</span></p>
+
+  <h3>Testing on strangers</h3>
+  <p>MPs repeat themselves, so a model tested on MPs it already knows can score well by recognizing the speaker. Here every MP belongs to one group only: 1,057 for training, 132 for choosing settings and <b data-n="combined?speeches=1#mps|int">131</b> for the final test. Intervals are 95% and come from resampling MPs.</p>
+
+  <h3>The polarization index</h3>
+  <p>For each session, a new model was trained on a sample of 500 speeches per party. The index is the average share of each party’s speeches that it recognized among MPs it had not seen. Equal samples keep a large caucus from inflating the score. A session of about two weeks in late 2008 was left out.</p>
+</section>
+
+<section id="accuracy">
+  <h2><span>3</span>One speech is a hint. Three are a good guess.</h2>
+  <p>From a single speech the model is right <b data-n="combined?speeches=1#accuracy">65%</b> of the time. Many speeches carry little to go on: a tribute, a procedural question, a petition. Evidence adds up, though. When the model reads several speeches given by one MP in the same session and combines its scores, accuracy climbs steadily.</p>
+  <figure id="fig-combined">
+    <div class="plot" role="img" aria-label="Line chart. Accuracy rises from 65% with one speech to 79% with three and 90% with twenty."></div>
+    <figcaption><b>Figure 1.</b> Accuracy by number of speeches read, on <span data-n="combined?speeches=1#mps|int">131</span> MPs the model had not seen. The band is the 95% interval.</figcaption>
+  </figure>
+  <figure id="fig-confusion" class="narrow">
+    <div class="plot" role="img" aria-label="Grid of actual party against the party the model named, for single speeches."></div>
+    <figcaption><b>Figure 2.</b> Where single speeches are assigned. Each row adds to 100% of a party’s speeches; outlined cells are correct.</figcaption>
+  </figure>
+</section>
+
+<section id="polarization">
+  <h2><span>4</span>The parties have been easier to tell apart since 2015</h2>
+  <p>For two decades the index barely moved. It has risen since 2015, reaching <b data-n="index?variant=main&session=45-1#index">70%</b> in the current Parliament against <b data-n="index?variant=main&session=35-1#index">58%</b> in 1994–95. Comparing only sessions under Liberal governments keeps the parties’ roles the same at both ends. Between those before 2006 and those after 2015, the index is <b data-n="trend?variant=main#late_minus_early|pp">6.3</b> points higher (95% interval <span data-n="trend?variant=main#late_minus_early_low|pp">4.5</span> to <span data-n="trend?variant=main#late_minus_early_high|pp">8.4</span>).</p>
+  <figure id="fig-index" class="wide">
+    <div class="plot" role="img" aria-label="Three line charts of the index by session, 1994 to 2026."></div>
+    <figcaption><b>Figure 3.</b> The share of speeches assigned to the right party, by session. Shading marks the Conservative government of 2006–2015; hollow points are sessions where one party had fewer than ten MPs. Chance is a third in the first panel and a half in the others.</figcaption>
+  </figure>
+  <p>The rise is not only about who governs. The NDP and the Conservatives, both in opposition in these years, also became easier to tell apart, by <b data-n="trend?variant=opposition#late_minus_early|pp">4.7</b> points (<span data-n="trend?variant=opposition#late_minus_early_low|pp">2.5</span> to <span data-n="trend?variant=opposition#late_minus_early_high|pp">6.9</span>). The overall result holds with equal numbers of MPs per party, with speeches cut to equal length, and with English speeches only. With parties shuffled at random between MPs, the model scores at chance.</p>
+  <p>The third panel is the caution. When a single model learns from Liberal and Conservative governments in equal measure, so that role gives little away, the two parties are recognized less often and show no clear change (<span data-n="trend?variant=party_pooled#late_minus_early|pp">−0.9</span> points, <span data-n="trend?variant=party_pooled#late_minus_early_low|pp">−2.7</span> to <span data-n="trend?variant=party_pooled#late_minus_early_high|pp">0.9</span>). That model looks for differences that last across all years, so it could miss newer ones.</p>
+</section>
+
+<section id="government">
+  <h2><span>5</span>Much of “party” is being in government</h2>
+  <p>A Liberal-or-Conservative model was trained on each session and tested on every other. While the same party governs, it works almost as well across thirty years as across three. When the parties trade places it does worse than a coin toss: it has learned what a government sounds like and called that Liberal, or Conservative, depending on when it was trained.</p>
+  <figure id="fig-transfer" class="wide">
+    <div class="plot" role="img" aria-label="Grid of 19 by 19 sessions. Accuracy is about 75% when the same party governs in both sessions and about 32% when it does not."></div>
+    <figcaption><b>Figure 4.</b> Accuracy of a model trained on one session (rows) and tested on another (columns), always on MPs it had not seen. Hatched cells are below chance. Large figures are block averages.</figcaption>
+  </figure>
+  <p>This confirms what Hirst et al. found between two parliaments, and shows it holding in every pair of sessions since 1994. It also leaves a mark on the main model. Liberal governments make up most of the period, so the model expects Liberals to sound like a government. It recognizes them <b data-n="by_government?party_label=Liberal&government=Liberal#accuracy">75%</b> of the time when they are one and <b data-n="by_government?party_label=Liberal&government=Conservative#accuracy">31%</b> when they are not.</p>
+  <figure id="fig-roles" class="narrow">
+    <div class="plot" role="img" aria-label="Slope chart. Liberals fall from 75% in government to 31% in opposition. Conservatives rise from 49% in government to 65% in opposition."></div>
+    <figcaption><b>Figure 5.</b> The main model’s accuracy on single speeches, by the speaker’s role. Only 13 Liberal test MPs spoke in opposition, so that figure is approximate.</figcaption>
+  </figure>
+  <p>Reading more speeches does not help here, because each one repeats the same misleading cue.</p>
+</section>
+
+<section id="errors">
+  <h2><span>6</span>Fifty mistakes, read closely</h2>
+  <p>Fifty wrong answers were drawn at random, at most one per MP, and each was sorted by its likeliest cause. The sorting was done once, by reading, and is a matter of judgment.</p>
+  <figure id="fig-causes">
+    <div class="tally"></div>
+    <figcaption><b>Figure 6.</b> Fifty randomly drawn mistakes by likely cause. Each mark is one speech.</figcaption>
+  </figure>
+  <p>Roughly half of these speeches either say nothing partisan or make a complaint that any opposition party could have made. No model reading them alone should be expected to do much better.</p>
+</section>
+
+<section id="try" class="bench">
+  <h2><span>7</span>Try the model</h2>
+  <p>Paste in one or more speeches by the same person, or open an example. The model runs in your browser, and nothing you type is sent anywhere. It has only ever read House of Commons speeches in English, so its answers for tweets, articles or other parliaments mean little.</p>
+  <div class="examples" id="examples" role="group" aria-label="Examples"></div>
+  <div class="workbench">
+    <div class="inputs">
+      <div id="slots"></div>
+      <div class="actions"><button type="button" id="add">Add another speech</button><button type="button" id="clear" class="plain">Clear</button></div>
+    </div>
+    <div class="reading" id="reading" aria-live="polite"><p>Loading the model…</p></div>
+  </div>
+</section>
+
+<section id="limits">
+  <h2><span>8</span>Limitations</h2>
+  <ul>
+    <li><b>Role and party are entangled.</b> Masking hides names, not the habits of governing. The headline accuracy partly reflects a period governed mostly by Liberals.</li>
+    <li><b>The NDP is sometimes very small.</b> It had 9 MPs in 1994–97 and has 7 now. Intervals for the index do not cover retraining, so they are too narrow at both ends of Figure 3.</li>
+    <li><b>Accuracy is not ideology.</b> The index measures how distinct the parties sound, which can come from topics, slogans or roles as well as from beliefs.</li>
+    <li><b>Combined scores are overconfident.</b> Speeches by one MP are not independent evidence. Given three speeches, answers stated at 80 to 90% are right about 73% of the time.</li>
+    <li><b>Masking is thorough, not perfect.</b> Unusual spellings and nicknames can slip through.</li>
+  </ul>
+</section>
+
+<section id="references">
+  <h2>References</h2>
+  <ul class="refs">
+    <li>Gentzkow, M., Shapiro, J. M., &amp; Taddy, M. (2019). Measuring group differences in high-dimensional choices: Method and application to congressional speech. <i>Econometrica</i>, 87(4), 1307–1340. <a href="https://doi.org/10.3982/ECTA16566">doi.org/10.3982/ECTA16566</a></li>
+    <li>Hirst, G., Riabinin, Y., Graham, J., Boizot-Roche, M., &amp; Morris, C. (2014). Text to ideology or text to party status? In <i>From Text to Political Positions</i>. John Benjamins. <a href="https://ftp.cs.toronto.edu/dist/gh/Hirst-etal-T2PP-2014.pdf">Author’s copy (PDF)</a></li>
+    <li>Peterson, A., &amp; Spirling, A. (2018). Classification accuracy as a substantive quantity of interest: Measuring polarization in Westminster systems. <i>Political Analysis</i>, 26(1), 120–128. <a href="https://doi.org/10.1017/pan.2017.39">doi.org/10.1017/pan.2017.39</a></li>
+  </ul>
+  <h3>Data and code</h3>
+  <p>Speeches: <a href="https://openparliament.ca/data-download/">openparliament.ca</a>, from the official record of the House of Commons. Code and result tables: <a href="https://github.com/SebastianBarsan/reading-the-house">github.com/SebastianBarsan/reading-the-house</a>. Every figure is drawn from those tables.</p>
+</section>
+
+</article>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="vendor/d3-7.9.0.min.js" defer></script>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>
