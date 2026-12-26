@@ -10,7 +10,7 @@ import pandas as pd
 from sklearn.metrics import confusion_matrix
 
 from src.baseline import REPORTS_DIR, load_features, load_rows, scores_from
-from src.config import INTERIM_DIR, MODELS_DIR
+from src.config import BLOC, INTERIM_DIR, MODELS_DIR
 
 MODELS = {  # model name: (trained on French speeches only, folder with its features)
     "speaker_masked": (False, "speaker_masked"),
@@ -36,13 +36,13 @@ def main() -> None:
                 t, p = y[rows_in], pred[rows_in]
                 s = scores_from(confusion_matrix(t, p, labels=model.classes_))
                 f1 = dict(zip(model.classes_, s["f1"]))
-                few_bloc = (t == "Bloc").sum() < 100  # almost no Bloc speeches are in English
+                few_bloc = (t == BLOC).sum() < 100  # almost no Bloc speeches are in English
                 rows.append({
                     "model": name, "part": part, "language": language, "speeches": len(t),
-                    "others_called_bloc": (p[t != "Bloc"] == "Bloc").mean(),
-                    "bloc_found": np.nan if few_bloc else (p[t == "Bloc"] == "Bloc").mean(),
-                    "bloc_f1": np.nan if few_bloc else f1["Bloc"],
-                    "other_parties_f1": np.mean([v for c, v in f1.items() if c != "Bloc"]),
+                    "others_called_bloc": (p[t != BLOC] == BLOC).mean(),
+                    "bloc_found": np.nan if few_bloc else (p[t == BLOC] == BLOC).mean(),
+                    "bloc_f1": np.nan if few_bloc else f1[BLOC],
+                    "other_parties_f1": np.mean([v for c, v in f1.items() if c != BLOC]),
                 })
     out = pd.DataFrame(rows).round(3).sort_values(["part", "language", "model"])
     out.to_csv(REPORTS_DIR / "french_check.csv", index=False)

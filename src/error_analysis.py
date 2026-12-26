@@ -20,11 +20,10 @@ from matplotlib.colors import LinearSegmentedColormap
 
 from src.baseline import REPORTS_DIR, SEED, load_features, read_texts
 from src.combine_speeches import INK, MUTED, score_speeches
-from src.config import FIGURES_DIR, INTERIM_DIR, MODELS_DIR, PROCESSED_DIR
+from src.config import CON, FIGURES_DIR, INTERIM_DIR, LIB, MODELS_DIR, PROCESSED_DIR
 
 SAMPLE = 50
 SAMPLE_PATH = INTERIM_DIR / "error_sample.csv"
-CON, LIB = "Conservative lineage", "Liberal"
 NAMES = {CON: "Conservative"}
 BLUES = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cce3fd", "#6aabf1", "#257de0"])
 

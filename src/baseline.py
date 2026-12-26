@@ -31,7 +31,7 @@ from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 
-from src.config import INTERIM_DIR, MODELS_DIR, PROCESSED_DIR, REPO_DIR
+from src.config import BLOC, INTERIM_DIR, MODELS_DIR, PROCESSED_DIR, REPO_DIR
 
 REPORTS_DIR = REPO_DIR / "reports"
 RESULTS_PATH = REPORTS_DIR / "baseline_results.csv"
@@ -142,7 +142,7 @@ def language_weights(y: np.ndarray, french_prob: np.ndarray) -> np.ndarray:
         rows = y == party
         french = french_prob[rows]
         share = np.ones(rows.sum())
-        if party != "Bloc":
+        if party != BLOC:
             share = french / french.sum() + (1 - french) / (1 - french).sum()
         weights[rows] = share / share.sum() * len(y) / len(np.unique(y))
     return weights
@@ -275,10 +275,10 @@ def main() -> None:
     # Among non-Bloc speeches, does being translated from French make "Bloc" more likely?
     french = df["french_original"].iloc[part["test"]]
     for language, value in (("French", True), ("English", False)):
-        rows_in = french.eq(value).fillna(False).to_numpy(dtype=bool) & (y_test != "Bloc")
-        if rows_in.any() and "Bloc" in classes:
+        rows_in = french.eq(value).fillna(False).to_numpy(dtype=bool) & (y_test != BLOC)
+        if rows_in.any() and BLOC in classes:
             log(f"non-Bloc speeches given in {language}: "
-                f"{(pred[rows_in] == 'Bloc').mean():.1%} mistaken for Bloc")
+                f"{(pred[rows_in] == BLOC).mean():.1%} mistaken for Bloc")
 
     save(name, rows, best, vectorizer)
     log("saved")

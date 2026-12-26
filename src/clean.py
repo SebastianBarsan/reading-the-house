@@ -20,7 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from src.config import INTERIM_DIR, PROCESSED_DIR
+from src.config import BLOC, CON, INTERIM_DIR, LIB, NDP, PROCESSED_DIR
 
 IN_PATH = INTERIM_DIR / "speeches_raw.parquet"
 OUT_PATH = PROCESSED_DIR / "speeches.parquet"
@@ -30,15 +30,14 @@ MAX_FORMULAIC_WORDS = 150  # longer speeches are kept even if they open with a s
 BATCH_ROWS = 10_000
 WORKERS = 4
 
-CONSERVATIVE = "Conservative lineage"
 PARTY_LABELS = {
-    "Conservative": CONSERVATIVE,
-    "Reform": CONSERVATIVE,
-    "Canadian Alliance": CONSERVATIVE,
-    "Progressive Conservative": CONSERVATIVE,
+    "Conservative": CON,
+    "Reform": CON,
+    "Canadian Alliance": CON,
+    "Progressive Conservative": CON,
 }
 # The Greens have only had 5 MPs, too few to hold speakers out.
-MODEL_PARTIES = {"Liberal", CONSERVATIVE, "NDP", "Bloc"}
+MODEL_PARTIES = {LIB, CON, NDP, BLOC}
 
 KEEP_COLUMNS = [
     "statement_id", "date", "session_id", "parliament", "session", "document_id", "sequence",

@@ -18,7 +18,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 from src.baseline import PARTS, SEED, load_features, load_rows
-from src.config import INTERIM_DIR, PROCESSED_DIR
+from src.config import BLOC, INTERIM_DIR, PROCESSED_DIR
 
 OUT_PATH = PROCESSED_DIR / "language.parquet"
 MAX_TRAIN = 120_000
@@ -32,7 +32,7 @@ def main() -> None:
     year = year.to_numpy()
     tagged = df["french_original"].notna().to_numpy()
     french = df["french_original"].eq(True).fillna(False).to_numpy(dtype=bool)
-    usable = tagged & (df["party_label"] != "Bloc").to_numpy()
+    usable = tagged & (df["party_label"] != BLOC).to_numpy()
     is_part = {p: (df["part"] == p).to_numpy() for p in PARTS}
 
     folder = INTERIM_DIR / "features" / "speaker_masked"

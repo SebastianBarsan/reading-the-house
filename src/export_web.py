@@ -16,11 +16,11 @@ import pyarrow.parquet as pq
 
 from src import mask
 from src.baseline import REPORTS_DIR
-from src.config import MODELS_DIR, PROCESSED_DIR, REPO_DIR
+from src.config import CON, MODELS_DIR, PROCESSED_DIR, REPO_DIR
 
 OUT_DIR = REPO_DIR / "docs" / "results"
 MODEL_PATH = MODELS_DIR / "baseline_speaker_masked_balanced.joblib"
-SHORT = {"Conservative lineage": "Conservative"}
+SHORT = {CON: "Conservative"}
 
 # Held-out MPs only, chosen by hand to be readable. The model gets 15 of the 16 quiz speeches
 # right, better than its real 65%: they are examples, not a random sample.
@@ -101,7 +101,7 @@ def write_model() -> dict:
 
 def table(name: str) -> pd.DataFrame:
     return pd.read_csv(REPORTS_DIR / f"{name}.csv").replace(SHORT).rename(
-        columns=lambda c: c.replace("Conservative lineage", "Conservative"))
+        columns=lambda c: c.replace(CON, SHORT[CON]))
 
 
 def records(df: pd.DataFrame) -> list[dict]:
