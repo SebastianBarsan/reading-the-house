@@ -13,10 +13,9 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import PercentFormatter
 
 from src.config import FIGURES_DIR, REPORTS_DIR
+from src.style import BLUE, GRID, INK, MUTED, ORANGE, SHADE
 
-INK, MUTED, GRID, SHADE = "#191919", "#666666", "#e4e4e4", "#f3f3f3"
-BLUE, ORANGE = "#257de0", "#f47230"
-DIVERGING = LinearSegmentedColormap.from_list("d", ["#ec4647", "#efefef", "#257de0"])
+DIVERGING = LinearSegmentedColormap.from_list("d", ["#ec4647", "#efefef", BLUE])
 ELECTIONS = ["1997-06-02", "2000-11-27", "2004-06-28", "2006-01-23", "2008-10-14", "2011-05-02",
              "2015-10-19", "2019-10-21", "2021-09-20", "2025-04-28"]
 CONSERVATIVE_GOVERNMENT = ("2006-02-06", "2015-11-04")

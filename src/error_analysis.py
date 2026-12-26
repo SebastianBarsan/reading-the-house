@@ -19,13 +19,14 @@ import pyarrow.parquet as pq
 from matplotlib.colors import LinearSegmentedColormap
 
 from src.baseline import SEED, load_features, read_texts
-from src.combine_speeches import INK, MUTED, score_speeches
+from src.combine_speeches import score_speeches
 from src.config import CON, FIGURES_DIR, INTERIM_DIR, LIB, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR
+from src.style import BLUE, INK, MUTED
 
 SAMPLE = 50
 SAMPLE_PATH = INTERIM_DIR / "error_sample.csv"
 NAMES = {CON: "Conservative"}
-BLUES = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cce3fd", "#6aabf1", "#257de0"])
+BLUES = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cce3fd", "#6aabf1", BLUE])
 
 
 def load() -> tuple[pd.DataFrame, np.ndarray]:

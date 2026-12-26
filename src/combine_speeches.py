@@ -26,11 +26,11 @@ from matplotlib.ticker import PercentFormatter
 
 from src.baseline import SEED, load_features, load_rows, scores_from
 from src.config import FIGURES_DIR, INTERIM_DIR, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR
+from src.style import BLUE, GRID, INK, MUTED
 
 GROUP_SIZES = [1, 2, 3, 5, 10, 20]
 REPEATS = 20
 BOOTSTRAPS = 1000
-INK, MUTED, GRID, BLUE = "#191919", "#666666", "#e4e4e4", "#257de0"
 
 
 def score_speeches(part: str) -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
