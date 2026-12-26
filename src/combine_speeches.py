@@ -24,8 +24,8 @@ import pandas as pd
 import pyarrow.parquet as pq
 from matplotlib.ticker import PercentFormatter
 
-from src.baseline import REPORTS_DIR, SEED, load_features, load_rows, scores_from
-from src.config import FIGURES_DIR, INTERIM_DIR, MODELS_DIR, PROCESSED_DIR
+from src.baseline import SEED, load_features, load_rows, scores_from
+from src.config import FIGURES_DIR, INTERIM_DIR, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR
 
 GROUP_SIZES = [1, 2, 3, 5, 10, 20]
 REPEATS = 20

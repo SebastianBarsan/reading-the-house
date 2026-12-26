@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix
 
-from src.baseline import REPORTS_DIR, load_features, load_rows, scores_from
-from src.config import BLOC, INTERIM_DIR, MODELS_DIR
+from src.baseline import load_features, load_rows, scores_from
+from src.config import BLOC, INTERIM_DIR, MODELS_DIR, REPORTS_DIR
 
 MODELS = {  # model name: (trained on French speeches only, folder with its features)
     "speaker_masked": (False, "speaker_masked"),

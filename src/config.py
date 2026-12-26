@@ -14,7 +14,8 @@ PROCESSED_DIR = DATA_DIR / "processed"
 MODELS_DIR = Path(os.getenv("MODELS_DIR", DATA_DIR / "models"))
 
 REPO_DIR = Path(__file__).resolve().parents[1]
-FIGURES_DIR = REPO_DIR / "reports" / "figures"
+REPORTS_DIR = REPO_DIR / "reports"
+FIGURES_DIR = REPORTS_DIR / "figures"
 
 # Party labels, as they appear in the data
 CON, LIB, NDP, BLOC = "Conservative lineage", "Liberal", "NDP", "Bloc"

@@ -31,9 +31,8 @@ from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 
-from src.config import BLOC, INTERIM_DIR, MODELS_DIR, PROCESSED_DIR, REPO_DIR
+from src.config import BLOC, INTERIM_DIR, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR
 
-REPORTS_DIR = REPO_DIR / "reports"
 RESULTS_PATH = REPORTS_DIR / "baseline_results.csv"
 SOURCES = {"original": ("speeches.parquet", "text"), "masked": ("masked.parquet", "text_masked")}
 

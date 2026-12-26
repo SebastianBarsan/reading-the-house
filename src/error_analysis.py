@@ -18,9 +18,9 @@ import pandas as pd
 import pyarrow.parquet as pq
 from matplotlib.colors import LinearSegmentedColormap
 
-from src.baseline import REPORTS_DIR, SEED, load_features, read_texts
+from src.baseline import SEED, load_features, read_texts
 from src.combine_speeches import INK, MUTED, score_speeches
-from src.config import CON, FIGURES_DIR, INTERIM_DIR, LIB, MODELS_DIR, PROCESSED_DIR
+from src.config import CON, FIGURES_DIR, INTERIM_DIR, LIB, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR
 
 SAMPLE = 50
 SAMPLE_PATH = INTERIM_DIR / "error_sample.csv"

@@ -45,8 +45,8 @@ import scipy.sparse as sp
 from sklearn.feature_extraction.text import HashingVectorizer, TfidfTransformer
 from sklearn.linear_model import LogisticRegression
 
-from src.baseline import REPORTS_DIR, TOKEN
-from src.config import BLOC, CON, INTERIM_DIR, LIB, NDP, PROCESSED_DIR
+from src.baseline import TOKEN
+from src.config import BLOC, CON, INTERIM_DIR, LIB, NDP, PROCESSED_DIR, REPORTS_DIR
 
 THREE, TWO = [CON, LIB, NDP], [CON, LIB]
 SPEECHES = 500        # per party, session and draw

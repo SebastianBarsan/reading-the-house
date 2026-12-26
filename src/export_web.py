@@ -15,8 +15,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from src import mask
-from src.baseline import REPORTS_DIR
-from src.config import CON, MODELS_DIR, PROCESSED_DIR, REPO_DIR
+from src.config import CON, MODELS_DIR, PROCESSED_DIR, REPO_DIR, REPORTS_DIR
 
 OUT_DIR = REPO_DIR / "docs" / "results"
 MODEL_PATH = MODELS_DIR / "baseline_speaker_masked_balanced.joblib"
