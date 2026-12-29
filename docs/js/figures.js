@@ -9,8 +9,8 @@ const EXAMPLES = {
   "nothing partisan in it": ["Nothing partisan in it", "A tribute to a former town councillor"],
   "criticism any opposition party could make": ["Criticism any opposition party could make", "“Why did it take the government two months to be recalled?”"],
   "speaks for the government, wrong governing party": ["Speaks for the government, wrong governing party", "A Conservative announcing sports funding in 2012, called Liberal"],
-  "has a clue a reader would catch": ["Has a clue a reader would catch", "A Conservative attacking “reckless spending”, called NDP"],
   "topic the model ties to another party": ["Topic the model ties to another party", "A Bloc speech on housing and homelessness, called NDP"],
+  "has a clue a reader would catch": ["Other", "A Conservative attacking “reckless spending”, called NDP"],
 };
 
 const tip = document.getElementById("tip");
@@ -210,5 +210,5 @@ export function drawFigures(r) {
   indexPanels(r.index);
   transfer(r.transfer);
   roles(r.by_government);
-  causes(r.causes);
+  causes(d3.sort(r.causes, d => EXAMPLES[d.cause][0] === "Other"));
 }
