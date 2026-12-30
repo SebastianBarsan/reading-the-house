@@ -94,8 +94,8 @@ def main() -> None:
             print(f"  {total:>9,} rows  ({time.time() - start:5.0f}s)", flush=True)
     engine.dispose()
 
-    tmp_path.replace(OUT_PATH)  # only replace the old file once the new one is complete
-    check(OUT_PATH, total)
+    check(tmp_path, total)
+    tmp_path.replace(OUT_PATH)  # only replace the old file once the new one passes
     print(f"Wrote {total:,} speeches to {OUT_PATH} in {time.time() - start:.0f}s")
 
 

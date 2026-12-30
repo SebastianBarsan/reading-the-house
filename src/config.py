@@ -21,9 +21,15 @@ FIGURES_DIR = REPORTS_DIR / "figures"
 CON, LIB, NDP, BLOC = "Conservative lineage", "Liberal", "NDP", "Bloc"
 
 
-def db_url() -> str:
-    return (
-        f"postgresql+psycopg://{os.getenv('PGUSER', 'rth')}:"
-        f"{os.getenv('PGPASSWORD', '')}@{os.getenv('PGHOST', 'localhost')}:"
-        f"{os.getenv('PGPORT', '5432')}/{os.getenv('PGDATABASE', 'openparliament')}"
+def db_url():
+    """SQLAlchemy URL of the local database; the password may hold any characters."""
+    from sqlalchemy import URL  # here, so that only src.extract needs SQLAlchemy
+
+    return URL.create(
+        "postgresql+psycopg",
+        username=os.getenv("PGUSER", "rth"),
+        password=os.getenv("PGPASSWORD", ""),
+        host=os.getenv("PGHOST", "localhost"),
+        port=int(os.getenv("PGPORT", "5432")),
+        database=os.getenv("PGDATABASE", "openparliament"),
     )
