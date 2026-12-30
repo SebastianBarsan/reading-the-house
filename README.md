@@ -5,7 +5,8 @@ gotten easier since 1994? This project trains party classifiers on Canadian Hans
 speeches and uses how well they do in each parliamentary session as a measure of
 polarization.
 
-**Status:** work in progress.
+The results are written up as a web page in `docs/`, where you can also try the model on
+your own text. It runs in the browser, so nothing you type leaves the page.
 
 ## Questions
 
@@ -26,28 +27,82 @@ synced folder such as OneDrive.
 
 ## Setup
 
-```bash
-cp .env.example .env          # edit DATA_DIR if needed
-uv sync --extra dev           # or: pip install -e ".[dev]"
+You need Python 3.12 or newer, PostgreSQL 17, and Git Bash (for the restore script).
+Node.js is only needed to check the web page. The commands below are for PowerShell.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+Copy-Item .env.example .env
 ```
 
-PostgreSQL 17 runs locally as a Windows service, with its data directory under
+PostgreSQL runs locally as a Windows service, with its data directory under
 `DATA_DIR/pgdata`. Install it with:
 
 ```powershell
 winget install --id PostgreSQL.PostgreSQL.17 --override "--mode unattended --superpassword <password> --datadir C:\data\reading-the-house\pgdata --disable-components stackbuilder"
 ```
 
-Put the same password in `.env` as `PGPASSWORD`.
+Put that password in `.env` as `PG_SUPERPASSWORD`, and choose another one as `PGPASSWORD`
+for the ordinary role that owns the database. Then create both, as the `postgres` user:
 
-Restoring the dump and building `speeches.parquet` is covered in the pipeline scripts
-under `src/` (coming soon).
+```sql
+CREATE ROLE rth LOGIN PASSWORD '<PGPASSWORD>';
+CREATE DATABASE openparliament OWNER rth;
+```
+
+Download the dump to `DATA_DIR/raw/openparliament.public.sql.bz2` and restore it from Git
+Bash with `bash scripts/restore.sh`.
+
+## Running the pipeline
+
+Run these from the top of the repo, in this order. Each script's docstring explains what it
+does and its options.
+
+```powershell
+# Data
+python -m src.extract            # database -> speeches_raw.parquet
+python -m src.clean              # plain text, party labels, filtering
+python -m src.mask               # hide party, MP and riding names
+python -m src.split              # train, validation and test
+
+# Party classifier
+python -m src.baseline --split speaker --text masked
+python -m src.language           # estimate which speeches were given in French
+python -m src.baseline --split speaker --text masked --balance-language   # the main model
+python -m src.combine_speeches   # several speeches by one MP
+python -m src.error_analysis
+
+# Comparisons
+python -m src.baseline --split speaker --text original
+python -m src.baseline --split speaker --text masked --french-only
+python -m src.baseline --split time --text masked
+python -m src.baseline --split time --text original
+python -m src.french_check
+
+# Polarization
+python -m src.polarization
+python -m src.plot_polarization
+
+# Web page
+python -m src.export_web
+python -m tests.check_web        # the page's model and numbers match the originals
+```
+
+`src.export_web` also reads `reports/error_causes.csv`, which no script creates: it gives a
+cause for each of the 50 mistakes that `src.error_analysis` samples.
+
+To see the page, run `python -m http.server --directory docs` and open
+<http://localhost:8000>.
 
 ## Layout
 
 ```
-src/            pipeline: extract, clean, split, baseline, train, polarization
-notebooks/      exploration and error analysis
-app/            Streamlit dashboard
-reports/figures charts for the write-up
+src/             the pipeline
+scripts/         restore the database dump, free up disk space
+tests/           checks for the web page
+reports/         result tables
+reports/figures/ charts
+docs/            the web page
 ```
