@@ -33,6 +33,7 @@ import argparse
 import os
 import shutil
 import time
+from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -149,6 +150,18 @@ def count_group(group: int):
     return out
 
 
+def counted_groups(groups: int, workers: int):
+    """Count row groups in parallel, in order, holding only a few in memory at a time."""
+    with ProcessPoolExecutor(workers) as pool:
+        pending = deque()
+        for group in range(groups):
+            pending.append(pool.submit(count_group, group))
+            if len(pending) >= 2 * workers:
+                yield pending.popleft().result()
+        while pending:
+            yield pending.popleft().result()
+
+
 def write_counts(workers: int) -> None:
     """Count every speech once and keep the counts on disk, so they never fill the memory."""
     building = COUNTS_DIR.with_name("polarization_building")
@@ -159,12 +172,11 @@ def write_counts(workers: int) -> None:
              for n in names]
     lengths = [[np.zeros(1, np.int64)] for _ in names]
     groups = pq.ParquetFile(PROCESSED_DIR / "masked.parquet").num_row_groups
-    with ProcessPoolExecutor(workers) as pool:
-        for versions in pool.map(count_group, range(groups), buffersize=2 * workers):
-            for (data, indices), sizes, (d, i, n) in zip(files, lengths, versions):
-                d.tofile(data)
-                i.tofile(indices)
-                sizes.append(n)
+    for versions in counted_groups(groups, workers):
+        for (data, indices), sizes, (d, i, n) in zip(files, lengths, versions):
+            d.tofile(data)
+            i.tofile(indices)
+            sizes.append(n)
     for (data, indices), sizes, name in zip(files, lengths, names):
         data.close()
         indices.close()
