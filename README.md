@@ -106,3 +106,13 @@ reports/         result tables
 reports/figures/ charts
 docs/            the web page
 ```
+
+## Licence
+
+The code is under the [MIT License](LICENSE). It does not cover the speeches in
+`docs/results/examples.json`, which come from the House of Commons Hansard via
+openparliament.ca and are reproduced under the
+[Speaker's permission](https://www.ourcommons.ca/en/important-notices) for non-commercial use.
+Names in them have been masked. This is not an official publication of the House of Commons.
+
+The fonts and D3 in `docs/` have their own licences, included beside them.
