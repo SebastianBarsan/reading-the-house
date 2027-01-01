@@ -1,5 +1,7 @@
 # Reading the House
 
+**Try it now: [reading-the-house-docs.vercel.app](https://reading-the-house-docs.vercel.app)**
+
 Can a model tell an MP's party from what they say in the House of Commons? And has that
 gotten easier since 1994? This project trains party classifiers on Canadian Hansard
 speeches and uses how well they do in each parliamentary session as a measure of
